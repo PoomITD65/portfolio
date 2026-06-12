@@ -351,7 +351,7 @@ export default function Portfolio() {
       <SiteSection id="education" title={tr.eduTitle}>
         <div className="mt-6 grid md:grid-cols-2 gap-6">
           <EduCard school={tr.edu1School} program={tr.edu1Program} years={tr.edu1Years} gpx="2.94" />
-          <EduCard school={tr.edu2School} program={tr.edu2Program} years={tr.edu2Years} gpx="3.25" />
+          <EduCard school={tr.edu2School} program={tr.edu2Program} years={tr.edu2Years} gpx="3.45" />
         </div>
       </SiteSection>
 
