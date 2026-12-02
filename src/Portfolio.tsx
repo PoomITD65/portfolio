@@ -7,23 +7,18 @@ const CONTACT_EMAIL = "pumipath.muangthong@gmail.com";
 
 const T = {
   en: {
-    nav: { about: "About", skills: "Skills", projects: "Projects", experience: "Experience", education: "Education", sports: "Sports", contact: "Contact" },
+    nav: { experience: "Experience", projects: "Projects", skills: "Skills", education: "Education", sports: "Sports", contact: "Contact" },
+    menu: "Menu",
     contactBtn: "Contact",
     available: "Available for projects",
-    heroTitle: "Junior Programmer",
-    heroBio: "As a Junior Programmer, I focus on building web applications and gaining hands-on experience in real projects while strengthening skills such as teamwork, adaptability, and time management. For my graduation project, I applied machine learning to predict air-quality, demonstrating how academic research can be transformed into practical solutions.",
-    seeProjects: "See Projects",
+    heroTitle: "Junior Software Developer",
+    heroBio: "I build full-stack web applications with Angular and Go, including real-time BLE asset tracking and document management systems. For my senior project, I applied machine learning to forecast indoor PM0.1 levels, and co-authored the resulting research in the Journal of Building Engineering.",
+    seeProjects: "See My Work",
     getInTouch: "Get In Touch",
     downloadResume: "Download Résumé",
     heroLocation: "Nakhon Si Thammarat, Thailand",
-    aboutTitle: "Profile Snapshot",
-    aboutBio: "My professional interests cover web application development, software engineering, and the use of data and machine learning to create practical solutions. I also value soft skills such as teamwork, adaptability, curiosity, and time management, which help me grow as a Junior Programmer and contribute effectively to diverse projects.",
     factLanguages: "Languages",
     factLangItems: ["Thai (Native)", "English (Intermediate)"],
-    factProgramming: "Programming",
-    factProgItems: ["Python", "JavaScript", "Dart", "PHP"],
-    factTechnical: "Technical",
-    factTechItems: ["Machine Learning", "Web Development", "Vital Sign Analysis", "Signal Processing"],
     factSoftSkills: "Soft Skills",
     factSoftItems: ["Teamwork", "Time Management", "Adaptability", "Curiosity"],
     skillsTitle: "Skills",
@@ -31,6 +26,7 @@ const T = {
     backend: "Backend",
     mobileIot: "Mobile & IoT",
     dataML: "Data & ML",
+    dbTools: "Databases & Tools",
     projectsTitle: "Selected Projects & Research",
     published: "Published",
     proj1Title: "Ultrafine Particles (PM0.1) Prediction",
@@ -38,7 +34,7 @@ const T = {
     proj1Pub: { journal: "Journal of Building Engineering (Scopus Q1, 99th Percentile)", badge: "Scopus Q1" },
     proj1Bullets: [
       "Co-authored: \"Ultrafine particle concentration modeling from incense burning: An interpretable machine learning approach using ambient indoor conditions\"",
-      "Built ML models to predict PM0.1 from meteorological features",
+      "Built predictive ML models in Python (Scikit-learn, Pandas) using environmental sensor data to forecast indoor PM0.1 levels",
       "Simulated shrines: collected dust, temperature, wind speed, humidity",
       "Designed a realtime web dashboard",
     ],
@@ -62,25 +58,57 @@ const T = {
       "HTML/CSS/JS frontend with NoSQL backend",
       "CRUD flows for tickets and results",
     ],
+    proj5Title: "Look It Share – Item Exchange Platform",
+    proj5Time: "2020 – 2022",
+    proj5Bullets: [
+      "Vocational certificate final project",
+      "Web-based item exchange platform built with PHP, MySQL, and Bootstrap",
+    ],
     expTitle: "Work Experience",
     exp1Role: "Programmer",
     exp1Time: "Dec 2025 – Present",
-    exp1Bullets: ["Developed and maintained mobile apps for corporate clients", "Collaborated with design and backend teams to integrate APIs", "Tested and improved user experience across various devices"],
+    exp1Projects: [
+      {
+        name: "SmartAsset — BLE Asset Tracking & Inventory",
+        bullets: [
+          "Built a full-stack inventory and asset management system",
+          "Real-time asset location tracking with BLE beacons and ESP32 gateways over WebSockets",
+          "Role-based access control, configurable two-step approvals, CSV bulk imports",
+        ],
+        tags: ["Angular", "Go (Gin)", "PostgreSQL", "WebSocket", "BLE", "ESP32"],
+      },
+      {
+        name: "Document Management System (DMS)",
+        bullets: [
+          "Engineered a full-stack document platform for schools",
+          "Hierarchical folder trees, version control, full-text search",
+          "JWT authentication, audit logging, standalone OCR scanning agent",
+        ],
+        tags: ["Angular", "Go (Fiber)", "MySQL", "JWT", "Python", "Tesseract"],
+      },
+    ],
     exp2Role: "Co-operative Student",
     exp2Time: "Apr 2025 – Nov 2025",
-    exp2Bullets: ["Developed and maintained mobile apps for corporate clients", "Collaborated with design and backend teams to integrate APIs", "Tested and improved user experience across various devices"],
+    exp2Bullets: [
+      "Independently built and delivered an end-to-end mobile application project using Flutter, managing the full lifecycle from requirement scoping and UI/UX design to API integration and testing",
+      "Conducted regular technical consultations with senior developers to refine code architecture and apply best practices",
+      "Prepared, cleaned, and validated CSV datasets to support internal data workflows and system testing",
+    ],
     exp3Company: "S.P.A Computer Co., Ltd.",
-    exp3Role: "Internship",
+    exp3Role: "Vocational Intern",
     exp3Time: "Nov 2021 – Mar 2022",
-    exp3Bullets: ["Customer service & sales", "Computer repair & assembly", "Inventory management"],
+    exp3Bullets: [
+      "Performed computer hardware repair, custom PC assembly, and troubleshooting for customers",
+      "Assisted with retail sales, customer service, and store inventory management",
+    ],
     eduTitle: "Education",
     edu1School: "Walailak University",
-    edu1Program: "B.Sc., Information Technology & Digital Innovation",
+    edu1Program: "B.Sc., Information Technology & Digital Innovation (Specialization in Information Technology)",
     edu1Years: "2022 – 2025",
     edu2School: "Nakhon Si Thammarat Vocational College",
     edu2Program: "Cert. Voc. Ed., Information Technology",
     edu2Years: "2020 – 2022",
-    sportsTitle: "Go ⚫️⚪️",
+    sportsTitle: "Sports",
     highlights: "Highlights",
     highlightItems: ["Thailand National Games #49 — Trang Games", "Chanthaburi Games (National Games #49)", "Thailand National Youth Games #38 — Nakhon Sawan"],
     medals: "Medals",
@@ -95,9 +123,8 @@ const T = {
       "Thailand National Games #49 (Trang Games) — Men's Team (Qualified via Southern Regional Tournament)",
       "Thailand National Games #49 (Chanthaburi Games) — Men's Team (Competed after Southern Regional qualification)",
     ],
-    refTitle: "References",
-    ref1Dept: "Department of Digital Technology in Medicine, Walailak University",
-    ref2Dept: "Department of Digital Technology in Medicine, Walailak University",
+    showSports: "View sports history",
+    hideSports: "Hide",
     contactTitle: "Contact",
     contactEmail: "Email",
     contactPhone: "Phone",
@@ -108,23 +135,18 @@ const T = {
     backToTop: "Back to top ↑",
   },
   th: {
-    nav: { about: "เกี่ยวกับ", skills: "ทักษะ", projects: "ผลงาน", experience: "ประสบการณ์", education: "การศึกษา", sports: "กีฬา", contact: "ติดต่อ" },
+    nav: { experience: "ประสบการณ์", projects: "ผลงาน", skills: "ทักษะ", education: "การศึกษา", sports: "กีฬา", contact: "ติดต่อ" },
+    menu: "เมนู",
     contactBtn: "ติดต่อ",
     available: "พร้อมรับงาน",
-    heroTitle: "Junior Programmer",
-    heroBio: "มุ่งมั่นพัฒนาเว็บแอปพลิเคชันและสั่งสมประสบการณ์จากโครงการจริง ควบคู่กับการเสริมสร้างทักษะการทำงานเป็นทีม การปรับตัว และการบริหารเวลา โครงการจบการศึกษาได้ประยุกต์ใช้ Machine Learning ในการพยากรณ์คุณภาพอากาศ ซึ่งสะท้อนให้เห็นว่างานวิจัยทางวิชาการสามารถต่อยอดสู่การใช้งานจริงได้อย่างเป็นรูปธรรม",
+    heroTitle: "Junior Software Developer",
+    heroBio: "พัฒนาเว็บแอปพลิเคชันแบบ Full-stack ด้วย Angular และ Go ทั้งระบบติดตามทรัพย์สินแบบเรียลไทม์ด้วย BLE และระบบจัดการเอกสาร โครงงานจบการศึกษาประยุกต์ใช้ Machine Learning พยากรณ์ระดับ PM0.1 ภายในอาคาร และได้ร่วมเขียนบทความวิจัยตีพิมพ์ใน Journal of Building Engineering",
     seeProjects: "ดูผลงาน",
     getInTouch: "ติดต่อ",
     downloadResume: "ดาวน์โหลดประวัติย่อ",
     heroLocation: "นครศรีธรรมราช, ประเทศไทย",
-    aboutTitle: "ภาพรวมโปรไฟล์",
-    aboutBio: "ความสนใจในสายวิชาชีพครอบคลุมการพัฒนาเว็บแอปพลิเคชัน วิศวกรรมซอฟต์แวร์ และการนำข้อมูลรวมถึง Machine Learning มาสร้างผลลัพธ์ที่ใช้งานได้จริง นอกจากนี้ยังให้ความสำคัญกับทักษะด้านการทำงานเป็นทีม การปรับตัว ความใฝ่รู้ และการบริหารเวลา ซึ่งช่วยเสริมศักยภาพในการทำงานและสร้างคุณค่าให้กับโครงการที่หลากหลาย",
     factLanguages: "ภาษา",
     factLangItems: ["ไทย (ภาษาแม่)", "อังกฤษ (ระดับกลาง)"],
-    factProgramming: "การเขียนโปรแกรม",
-    factProgItems: ["Python", "JavaScript", "Dart", "PHP"],
-    factTechnical: "ทักษะเทคนิค",
-    factTechItems: ["Machine Learning", "การพัฒนาเว็บ", "การวิเคราะห์สัญญาณชีพ", "การประมวลผลสัญญาณ"],
     factSoftSkills: "ทักษะทั่วไป",
     factSoftItems: ["การทำงานเป็นทีม", "การบริหารเวลา", "การปรับตัว", "ความใฝ่รู้"],
     skillsTitle: "ทักษะ",
@@ -132,6 +154,7 @@ const T = {
     backend: "Backend",
     mobileIot: "Mobile & IoT",
     dataML: "Data & ML",
+    dbTools: "ฐานข้อมูลและเครื่องมือ",
     projectsTitle: "โปรเจกต์และงานวิจัยที่คัดสรร",
     published: "ตีพิมพ์แล้ว",
     proj1Title: "การพยากรณ์อนุภาคขนาดเล็กมาก (PM0.1)",
@@ -139,7 +162,7 @@ const T = {
     proj1Pub: { journal: "Journal of Building Engineering (Scopus Q1, 99th Percentile)", badge: "Scopus Q1" },
     proj1Bullets: [
       "ร่วมเขียนบทความวิจัย: \"การสร้างแบบจำลองความเข้มข้นของอนุภาคขนาดเล็กมากจากการเผาธูป โดยใช้แนวทาง Machine Learning ที่ตีความได้ภายใต้สภาวะอากาศภายในอาคาร\"",
-      "พัฒนาโมเดล ML สำหรับพยากรณ์ PM0.1 จากข้อมูลอุตุนิยมวิทยา",
+      "พัฒนาโมเดล ML ด้วย Python (Scikit-learn, Pandas) จากข้อมูลเซนเซอร์สิ่งแวดล้อม เพื่อพยากรณ์ระดับ PM0.1 ภายในอาคาร",
       "จำลองสภาพแวดล้อมศาลเจ้า พร้อมเก็บข้อมูลฝุ่น อุณหภูมิ ความเร็วลม และความชื้น",
       "ออกแบบและพัฒนา Dashboard แสดงผลข้อมูลแบบเรียลไทม์",
     ],
@@ -163,33 +186,57 @@ const T = {
       "พัฒนา Frontend ด้วย HTML/CSS/JS เชื่อมต่อกับ NoSQL",
       "ระบบ CRUD สำหรับจัดการสลากและผลรางวัล",
     ],
+    proj5Title: "Look It Share – แพลตฟอร์มแลกเปลี่ยนสิ่งของ",
+    proj5Time: "2563 – 2565",
+    proj5Bullets: [
+      "โครงงานจบระดับ ปวช.",
+      "เว็บแพลตฟอร์มแลกเปลี่ยนสิ่งของ พัฒนาด้วย PHP, MySQL และ Bootstrap",
+    ],
     expTitle: "ประสบการณ์การทำงาน",
     exp1Role: "โปรแกรมเมอร์",
     exp1Time: "ธ.ค. 2568 – ปัจจุบัน",
-    exp1Bullets: [
-      "พัฒนาและดูแลรักษาแอปพลิเคชันมือถือสำหรับลูกค้าองค์กร",
-      "ประสานงานกับทีมออกแบบและทีม Backend ในการเชื่อมต่อ API",
-      "ทดสอบและปรับปรุงประสบการณ์ผู้ใช้บนอุปกรณ์หลากหลายประเภท",
+    exp1Projects: [
+      {
+        name: "SmartAsset — ระบบติดตามทรัพย์สินด้วย BLE และจัดการคลัง",
+        bullets: [
+          "พัฒนาระบบจัดการคลังและทรัพย์สินแบบ Full-stack",
+          "ติดตามตำแหน่งทรัพย์สินแบบเรียลไทม์ด้วย BLE beacon และ ESP32 gateway ผ่าน WebSocket",
+          "กำหนดสิทธิ์ตามบทบาท ขั้นตอนอนุมัติ 2 ระดับที่ตั้งค่าได้ และนำเข้าข้อมูลด้วย CSV",
+        ],
+        tags: ["Angular", "Go (Gin)", "PostgreSQL", "WebSocket", "BLE", "ESP32"],
+      },
+      {
+        name: "ระบบจัดการเอกสาร (DMS)",
+        bullets: [
+          "พัฒนาแพลตฟอร์มเอกสารสำหรับโรงเรียนแบบ Full-stack",
+          "โฟลเดอร์แบบลำดับชั้น ควบคุมเวอร์ชัน และค้นหาข้อความเต็ม (Full-text search)",
+          "ยืนยันตัวตนด้วย JWT บันทึกการใช้งาน (Audit log) และโปรแกรมสแกน OCR แยกต่างหาก",
+        ],
+        tags: ["Angular", "Go (Fiber)", "MySQL", "JWT", "Python", "Tesseract"],
+      },
     ],
     exp2Role: "นักศึกษาสหกิจศึกษา",
     exp2Time: "เม.ย. 2568 – พ.ย. 2568",
     exp2Bullets: [
-      "พัฒนาและดูแลรักษาแอปพลิเคชันมือถือสำหรับลูกค้าองค์กร",
-      "ประสานงานกับทีมออกแบบและทีม Backend ในการเชื่อมต่อ API",
-      "ทดสอบและปรับปรุงประสบการณ์ผู้ใช้บนอุปกรณ์หลากหลายประเภท",
+      "พัฒนาและส่งมอบโปรเจกต์แอปพลิเคชันมือถือด้วย Flutter ด้วยตนเองแบบครบวงจร ตั้งแต่กำหนดขอบเขตความต้องการ ออกแบบ UI/UX ไปจนถึงเชื่อมต่อ API และทดสอบ",
+      "ปรึกษาด้านเทคนิคกับนักพัฒนาอาวุโสอย่างสม่ำเสมอ เพื่อปรับปรุงสถาปัตยกรรมโค้ดและใช้แนวปฏิบัติที่ดี",
+      "จัดเตรียม ทำความสะอาด และตรวจสอบชุดข้อมูล CSV เพื่อรองรับงานข้อมูลภายในและการทดสอบระบบ",
     ],
     exp3Company: "บริษัท เอส พี เอ คอมพิวเตอร์ จำกัด",
     exp3Role: "นักศึกษาฝึกงาน",
     exp3Time: "พ.ย. 2564 – มี.ค. 2565",
-    exp3Bullets: ["ให้บริการลูกค้าและงานขาย", "ซ่อมแซมและประกอบคอมพิวเตอร์", "จัดการคลังสินค้า"],
+    exp3Bullets: [
+      "ซ่อมฮาร์ดแวร์คอมพิวเตอร์ ประกอบคอมพิวเตอร์ตามสั่ง และแก้ไขปัญหาให้ลูกค้า",
+      "ช่วยงานขายหน้าร้าน บริการลูกค้า และจัดการคลังสินค้า",
+    ],
     eduTitle: "การศึกษา",
     edu1School: "มหาวิทยาลัยวลัยลักษณ์",
-    edu1Program: "วท.บ. เทคโนโลยีสารสนเทศและนวัตกรรมดิจิทัล",
+    edu1Program: "วท.บ. เทคโนโลยีสารสนเทศและนวัตกรรมดิจิทัล (วิชาเอกเทคโนโลยีสารสนเทศ)",
     edu1Years: "2565 – 2568",
     edu2School: "วิทยาลัยอาชีวศึกษานครศรีธรรมราช",
     edu2Program: "ปวช. เทคโนโลยีสารสนเทศ",
     edu2Years: "2563 – 2565",
-    sportsTitle: "โกะ ⚫️⚪️",
+    sportsTitle: "กีฬา",
     highlights: "รายการแข่งขันเด่น",
     highlightItems: ["กีฬาแห่งชาติ ครั้งที่ 49 — ตรังเกมส์", "กีฬาแห่งชาติ ครั้งที่ 49 — จันทบุรีเกมส์", "กีฬาเยาวชนแห่งชาติ ครั้งที่ 38 — นครสวรรค์"],
     medals: "เหรียญรางวัล",
@@ -204,9 +251,8 @@ const T = {
       "กีฬาแห่งชาติ ครั้งที่ 49 (ตรังเกมส์) — ทีมชาย (ผ่านการคัดเลือกภาคใต้)",
       "กีฬาแห่งชาติ ครั้งที่ 49 (จันทบุรีเกมส์) — ทีมชาย (ผ่านการคัดเลือกภาคใต้)",
     ],
-    refTitle: "ผู้ให้การรับรอง",
-    ref1Dept: "ภาควิชาเทคโนโลยีดิจิทัลทางการแพทย์ มหาวิทยาลัยวลัยลักษณ์",
-    ref2Dept: "ภาควิชาเทคโนโลยีดิจิทัลทางการแพทย์ มหาวิทยาลัยวลัยลักษณ์",
+    showSports: "ดูประวัติการแข่งขันกีฬา",
+    hideSports: "ซ่อน",
     contactTitle: "ติดต่อ",
     contactEmail: "อีเมล",
     contactPhone: "โทรศัพท์",
@@ -220,310 +266,325 @@ const T = {
 
 export default function Portfolio() {
   const [lang, setLang] = useState<Lang>("en");
+  const [sportsOpen, setSportsOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const tr = T[lang];
 
   const nav = [
-    { id: "about", label: tr.nav.about },
-    { id: "skills", label: tr.nav.skills },
-    { id: "projects", label: tr.nav.projects },
     { id: "experience", label: tr.nav.experience },
+    { id: "projects", label: tr.nav.projects },
+    { id: "skills", label: tr.nav.skills },
     { id: "education", label: tr.nav.education },
     { id: "sports", label: tr.nav.sports },
     { id: "contact", label: tr.nav.contact },
   ];
 
+  const onNavClick = (id: string) => {
+    setMenuOpen(false);
+    if (id === "sports") setSportsOpen(true);
+  };
+
+  const ghostOnPlum = "inline-flex items-center gap-2 rounded-lg border border-white/30 px-5 py-2.5 text-sm font-semibold hover:bg-white/10";
+
   return (
-    <div className="min-h-screen bg-neutral-50 text-neutral-900 selection:bg-neutral-900 selection:text-white">
+    <div lang={lang} className="min-h-screen bg-white font-sans text-ink selection:bg-accent selection:text-white">
       {/* Header */}
-      <header className="sticky top-0 z-40 backdrop-blur supports-[backdrop-filter]:bg-white/70 bg-white/90 border-b border-neutral-200">
-        <div className="mx-auto max-w-6xl px-4 py-3 flex items-center justify-between">
-          <a href="#home" className="font-black tracking-tight text-lg md:text-xl">PUMIPATH MUANGTHONG</a>
-          <nav className="hidden md:flex items-center gap-6">
+      <header className="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur">
+        <div className="mx-auto max-w-6xl px-4 py-3 flex items-center justify-between gap-3">
+          <a href="#home" className="font-bold text-sm sm:text-base">PUMIPATH MUANGTHONG</a>
+          <nav className="hidden lg:flex items-center gap-7">
             {nav.map((s) => (
-              <a key={s.id} href={`#${s.id}`} className="text-sm font-medium text-neutral-600 hover:text-neutral-900">
+              <a key={s.id} href={`#${s.id}`} onClick={() => onNavClick(s.id)} className="text-sm text-ink/70 hover:text-accent">
                 {s.label}
               </a>
             ))}
           </nav>
           <div className="flex items-center gap-2">
             <button
+              type="button"
               onClick={() => setLang(lang === "en" ? "th" : "en")}
-              className="flex items-center bg-neutral-100 border border-neutral-200 rounded-full p-0.5"
+              className="flex items-center rounded-lg border border-line p-0.5"
               aria-label="Toggle language"
             >
-              <span className={`px-3 py-1 text-xs font-bold rounded-full transition-all duration-200 ${lang === "en" ? "bg-neutral-900 text-white shadow-sm" : "text-neutral-400"}`}>EN</span>
-              <span className={`px-3 py-1 text-xs font-bold rounded-full transition-all duration-200 ${lang === "th" ? "bg-neutral-900 text-white shadow-sm" : "text-neutral-400"}`}>TH</span>
+              {(["en", "th"] as const).map((l) => (
+                <span key={l} className={`rounded-md px-2.5 py-1 text-xs font-semibold ${lang === l ? "bg-plum text-white" : "text-ink/50"}`}>
+                  {l.toUpperCase()}
+                </span>
+              ))}
             </button>
-            <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm font-semibold border border-neutral-300 rounded-xl px-3 py-1.5 hover:bg-neutral-100">
-              <GitHubIcon className="w-4 h-4" />
-              <span className="hidden sm:inline">GitHub</span>
-            </a>
-            <a href="#contact" className="inline-flex items-center text-sm font-semibold border border-neutral-900 text-white bg-neutral-900 rounded-xl px-3 py-1.5 hover:bg-neutral-800">
-              {tr.contactBtn}
-            </a>
+            <button
+              type="button"
+              onClick={() => setMenuOpen(!menuOpen)}
+              aria-label={tr.menu}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-menu"
+              className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-line"
+            >
+              <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                <path d={menuOpen ? "M6 6l12 12M18 6L6 18" : "M4 7h16M4 12h16M4 17h16"} />
+              </svg>
+            </button>
           </div>
         </div>
+        <nav id="mobile-menu" hidden={!menuOpen} className="lg:hidden border-t border-line bg-white">
+          <div className="mx-auto max-w-6xl px-4 py-2 flex flex-col">
+            {nav.map((s) => (
+              <a key={s.id} href={`#${s.id}`} onClick={() => onNavClick(s.id)} className="py-2.5 text-sm hover:text-accent">
+                {s.label}
+              </a>
+            ))}
+            <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="py-2.5 text-sm hover:text-accent">GitHub</a>
+          </div>
+        </nav>
       </header>
 
       {/* Hero */}
-      <section id="home" className="relative">
-        <div className="absolute inset-0 bg-[radial-gradient(60%_60%_at_10%_10%,#f5f5f4,transparent),radial-gradient(60%_60%_at_90%_30%,#e5e7eb,transparent)]" aria-hidden="true" />
-        <div className="relative mx-auto max-w-6xl px-4 pt-14 pb-10 md:pb-16">
-          <div className="grid md:grid-cols-3 gap-8 items-center">
-            <div className="order-1 md:order-2 md:justify-self-end">
-              <img src={`${import.meta.env.BASE_URL}poom.png`} alt="Pumipath Muangthong" className="w-40 h-40 md:w-48 md:h-48 rounded-3xl object-cover bg-neutral-200 border border-neutral-300 shadow-sm" />
-              <div className="mt-4 text-xs text-neutral-500 text-center">{tr.heroLocation}</div>
+      <section id="home" className="on-plum bg-plum text-white scroll-mt-16">
+        <div className="mx-auto max-w-6xl px-4 py-14 md:py-20 grid md:grid-cols-[1fr_auto] gap-10 md:gap-16 items-center">
+          <div className="order-2 md:order-1">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight">
+              Pumipath <br />Muangthong
+            </h1>
+            <p className="mt-4 text-xl md:text-2xl text-lilac">{tr.heroTitle}</p>
+            <p className="mt-5 max-w-xl leading-relaxed text-white/85">{tr.heroBio}</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a href="#experience" className="rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-plum hover:bg-lilac">{tr.seeProjects}</a>
+              <a href={`${import.meta.env.BASE_URL}Resume_Pumipath%20Muangthong.pdf`} className={ghostOnPlum}>{tr.downloadResume}</a>
+              <a href={GITHUB_URL} target="_blank" rel="noreferrer" className={ghostOnPlum}>
+                <GitHubIcon className="w-4 h-4" /> GitHub
+              </a>
             </div>
-            <div className="md:col-span-2 order-2 md:order-1">
-              <p className="inline-flex items-center gap-2 rounded-full border border-neutral-200 bg-white px-3 py-1 text-xs text-neutral-600 shadow-sm">
-                <span className="inline-block h-2 w-2 rounded-full bg-neutral-900" /> {tr.available}
-              </p>
-              <h1 className="mt-3 text-3xl md:text-5xl font-extrabold tracking-tight leading-tight">{tr.heroTitle}</h1>
-              <p className="mt-4 text-neutral-600 text-base md:text-lg leading-relaxed">{tr.heroBio}</p>
-              <div className="mt-6 flex flex-wrap gap-3">
-                <a href="#projects" className="px-4 py-2 rounded-2xl bg-neutral-900 text-white text-sm font-semibold hover:bg-neutral-800">{tr.seeProjects}</a>
-                <a href="#contact" className="px-4 py-2 rounded-2xl border border-neutral-300 text-sm font-semibold hover:bg-neutral-100">{tr.getInTouch}</a>
-                <a href={`${import.meta.env.BASE_URL}Resume_Pumipath%20Muangthong.pdf`} className="px-4 py-2 rounded-2xl border border-neutral-300 text-sm font-semibold hover:bg-neutral-100">{tr.downloadResume}</a>
-                <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="px-4 py-2 rounded-2xl border border-neutral-300 text-sm font-semibold hover:bg-neutral-100 inline-flex items-center gap-2">
-                  <GitHubIcon className="w-4 h-4" /> GitHub
-                </a>
-              </div>
-            </div>
+            <p className="mt-8 flex items-center gap-2 text-sm text-white/75">
+              <span className="h-2 w-2 rounded-full bg-emerald-400" aria-hidden="true" />
+              {tr.available}
+            </p>
           </div>
+          <figure className="order-1 md:order-2 justify-self-start md:justify-self-end">
+            <img src={`${import.meta.env.BASE_URL}poom.png`} alt="Pumipath Muangthong" className="w-36 h-36 md:w-72 md:h-72 rounded-2xl object-cover ring-1 ring-white/25" />
+            <figcaption className="mt-3 text-sm text-white/65">{tr.heroLocation}</figcaption>
+          </figure>
         </div>
       </section>
 
-      {/* About */}
-      <SiteSection id="about" title={tr.aboutTitle}>
-        <p className="mt-3 text-neutral-700 max-w-3xl">{tr.aboutBio}</p>
-        <div className="mt-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <Fact title={tr.factLanguages} items={[...tr.factLangItems]} />
-          <Fact title={tr.factProgramming} items={[...tr.factProgItems]} />
-          <Fact title={tr.factTechnical} items={[...tr.factTechItems]} />
-          <Fact title={tr.factSoftSkills} items={[...tr.factSoftItems]} />
-        </div>
-      </SiteSection>
-
-      {/* Skills */}
-      <SiteSection id="skills" title={tr.skillsTitle}>
-        <div className="mt-6 grid md:grid-cols-2 gap-6">
-          <Card title={tr.frontend}>
-            <Tag>Angular</Tag><Tag>TypeScript</Tag><Tag>React (basics)</Tag><Tag>TailwindCSS</Tag><Tag>HTML/CSS</Tag>
-          </Card>
-          <Card title={tr.backend}>
-            <Tag>Node.js</Tag><Tag>Python (FastAPI)</Tag><Tag>PHP</Tag><Tag>REST APIs</Tag>
-          </Card>
-          <Card title={tr.mobileIot}>
-            <Tag>Flutter (Dart)</Tag><Tag>Firebase</Tag><Tag>ESP32 / sensors</Tag>
-          </Card>
-          <Card title={tr.dataML}>
-            <Tag>scikit-learn</Tag><Tag>Pandas</Tag><Tag>Data Collection</Tag><Tag>Model Evaluation</Tag>
-          </Card>
-        </div>
-      </SiteSection>
+      {/* Experience */}
+      <Section id="experience" title={tr.expTitle}>
+        <ol className="ml-1.5 border-l-2 border-line space-y-12">
+          <TimelineItem current company="Progressive Network Consult Co., Ltd." role={tr.exp1Role} time={tr.exp1Time}>
+            <div className="mt-6 grid md:grid-cols-2 gap-8">
+              {tr.exp1Projects.map((p) => (
+                <div key={p.name} className="flex flex-col border-t-2 border-accent pt-4">
+                  <h4 className="font-semibold leading-snug">{p.name}</h4>
+                  <BulletList items={p.bullets} />
+                  <p className="mt-auto pt-4 text-sm font-medium text-accent">{p.tags.join(", ")}</p>
+                </div>
+              ))}
+            </div>
+          </TimelineItem>
+          <TimelineItem company="Progressive Network Consult Co., Ltd." role={tr.exp2Role} time={tr.exp2Time}>
+            <BulletList items={tr.exp2Bullets} />
+          </TimelineItem>
+          <TimelineItem company={tr.exp3Company} role={tr.exp3Role} time={tr.exp3Time}>
+            <BulletList items={tr.exp3Bullets} />
+          </TimelineItem>
+        </ol>
+      </Section>
 
       {/* Projects */}
-      <SiteSection id="projects" title={tr.projectsTitle}>
-        <div className="mt-6 grid md:grid-cols-2 gap-6">
-          <ProjectCard
+      <Section id="projects" title={tr.projectsTitle} tinted>
+        <div className="grid md:grid-cols-2 gap-8">
+          <FeaturedProject
             title={tr.proj1Title}
             time={tr.proj1Time}
-            publication={{ ...tr.proj1Pub, publishedLabel: tr.published }}
+            note={`${tr.published}: ${tr.proj1Pub.journal}`}
             image={`${import.meta.env.BASE_URL}publication-pm01.jpg`}
-            bullets={[...tr.proj1Bullets]}
+            bullets={tr.proj1Bullets}
           />
-          <ProjectCard title={tr.proj2Title} time={tr.proj2Time} image={`${import.meta.env.BASE_URL}spendlog.png`} bullets={[...tr.proj2Bullets]} />
-          <ProjectCard title={tr.proj3Title} time={tr.proj3Time} bullets={[...tr.proj3Bullets]} />
-          <ProjectCard title={tr.proj4Title} time={tr.proj4Time} bullets={[...tr.proj4Bullets]} />
+          <FeaturedProject title={tr.proj2Title} time={tr.proj2Time} image={`${import.meta.env.BASE_URL}spendlog.png`} bullets={tr.proj2Bullets} />
         </div>
-      </SiteSection>
+        <div className="mt-12 divide-y divide-line border-y border-line">
+          <ProjectRow title={tr.proj3Title} time={tr.proj3Time} bullets={tr.proj3Bullets} />
+          <ProjectRow title={tr.proj4Title} time={tr.proj4Time} bullets={tr.proj4Bullets} />
+          <ProjectRow title={tr.proj5Title} time={tr.proj5Time} bullets={tr.proj5Bullets} />
+        </div>
+      </Section>
 
-      {/* Experience */}
-      <SiteSection id="experience" title={tr.expTitle}>
-        <div className="mt-6 space-y-4">
-          <ExperienceCard company="Progressive Network Consult Co., Ltd." role={tr.exp1Role} time={tr.exp1Time} bullets={[...tr.exp1Bullets]} />
-          <ExperienceCard company="Progressive Network Consult Co., Ltd." role={tr.exp2Role} time={tr.exp2Time} bullets={[...tr.exp2Bullets]} />
-          <ExperienceCard company={tr.exp3Company} role={tr.exp3Role} time={tr.exp3Time} bullets={[...tr.exp3Bullets]} />
-        </div>
-      </SiteSection>
+      {/* Skills */}
+      <Section id="skills" title={tr.skillsTitle}>
+        <dl className="divide-y divide-line border-b border-line">
+          <SkillRow label={tr.frontend} items={["Angular", "TypeScript"]} />
+          <SkillRow label={tr.backend} items={["Go", "Gin", "Fiber", "PHP", "REST API", "WebSocket"]} />
+          <SkillRow label={tr.mobileIot} items={["Flutter (Dart)", "BLE Beacons", "ESP32"]} />
+          <SkillRow label={tr.dataML} items={["Python", "Scikit-learn", "Pandas", "NumPy"]} />
+          <SkillRow label={tr.dbTools} items={["PostgreSQL", "MySQL", "SQL", "Git", "Sourcetree"]} />
+          <SkillRow label={tr.factLanguages} items={tr.factLangItems} />
+          <SkillRow label={tr.factSoftSkills} items={tr.factSoftItems} />
+        </dl>
+      </Section>
 
       {/* Education */}
-      <SiteSection id="education" title={tr.eduTitle}>
-        <div className="mt-6 grid md:grid-cols-2 gap-6">
-          <EduCard school={tr.edu1School} program={tr.edu1Program} years={tr.edu1Years} gpx="2.94" />
-          <EduCard school={tr.edu2School} program={tr.edu2Program} years={tr.edu2Years} gpx="3.45" />
+      <Section id="education" title={tr.eduTitle} tinted>
+        <div className="divide-y divide-line">
+          <EduRow school={tr.edu1School} program={tr.edu1Program} years={tr.edu1Years} gpa="2.94" />
+          <EduRow school={tr.edu2School} program={tr.edu2Program} years={tr.edu2Years} gpa="3.45" />
         </div>
-      </SiteSection>
+      </Section>
 
       {/* Sports */}
-      <SiteSection id="sports" title={tr.sportsTitle}>
-        <div className="mt-6 grid md:grid-cols-2 gap-6">
-          <Card title={tr.highlights}>
-            {tr.highlightItems.map((item, i) => <Tag key={i}>{item}</Tag>)}
-          </Card>
-          <Card title={tr.medals}>
-            {tr.medalItems.map((item, i) => <Tag key={i}>{item}</Tag>)}
-          </Card>
+      <Section id="sports" title={tr.sportsTitle}>
+        <button
+          type="button"
+          onClick={() => setSportsOpen(!sportsOpen)}
+          aria-expanded={sportsOpen}
+          aria-controls="sports-details"
+          className="rounded-lg border border-accent px-5 py-2.5 text-sm font-semibold text-accent hover:bg-mist"
+        >
+          {sportsOpen ? tr.hideSports : tr.showSports}
+        </button>
+        <div id="sports-details" hidden={!sportsOpen}>
+          <div className="mt-8 grid md:grid-cols-2 gap-8">
+            <div>
+              <h3 className="font-semibold">{tr.highlights}</h3>
+              <BulletList items={tr.highlightItems} />
+            </div>
+            <div>
+              <h3 className="font-semibold">{tr.medals}</h3>
+              <ul className="mt-3 space-y-1.5 text-ink/80">
+                {tr.medalItems.map((item) => <li key={item}>{item}</li>)}
+              </ul>
+            </div>
+          </div>
+          <h3 className="mt-8 font-semibold">{tr.achievements}</h3>
+          <BulletList items={tr.achievementItems} />
         </div>
-        <div className="mt-6 rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm hover:shadow-md transition-shadow">
-          <h3 className="font-semibold text-neutral-900">{tr.achievements}</h3>
-          <ul className="mt-3 space-y-2 list-disc list-inside text-neutral-700">
-            {tr.achievementItems.map((item, i) => <li key={i}>{item}</li>)}
-          </ul>
-        </div>
-      </SiteSection>
+      </Section>
 
-      {/* References */}
-      <SiteSection title={tr.refTitle}>
-        <div className="mt-6 grid md:grid-cols-2 gap-6">
-          <RefCard name="Asst. Prof. Dr. Bukhoree Sahoh" dept={tr.ref1Dept} email="bukhoree.sa@wu.ac.th" phone="(66) 75 672 2067" />
-          <RefCard name="Dr. Theerat Saichoo" dept={tr.ref2Dept} email="theerat.sa@mail.wu.ac.th" phone="(66) 75 672 290" />
-        </div>
-      </SiteSection>
-
-      {/* Contact */}
-      <SiteSection id="contact" title={tr.contactTitle}>
-        <div className="mt-6 grid md:grid-cols-3 gap-6">
-          <ContactCard label={tr.contactEmail} value={CONTACT_EMAIL} href={`mailto:${CONTACT_EMAIL}`} />
-          <ContactCard label={tr.contactPhone} value="066 012 0690" href="tel:+66660120690" />
-          <ContactCard label={tr.contactGitHub} value={GITHUB_URL.replace("https://", "")} href={GITHUB_URL} />
-          <ContactCard label={tr.contactLocation} value={tr.contactLocationValue} />
-        </div>
-      </SiteSection>
-
-      {/* Footer */}
-      <footer className="border-t border-neutral-200 bg-white">
-        <div className="mx-auto max-w-6xl px-4 py-8 text-sm text-neutral-500 flex flex-wrap items-center justify-between gap-2">
-          <p>{tr.footerCopy}</p>
-          <a href="#home" className="hover:text-neutral-800">{tr.backToTop}</a>
+      {/* Contact + footer */}
+      <footer className="on-plum bg-plum text-white">
+        <section id="contact" className="mx-auto max-w-6xl px-4 py-16 scroll-mt-16">
+          <h2 className="text-2xl font-semibold">{tr.contactTitle}</h2>
+          <a href={`mailto:${CONTACT_EMAIL}`} className="mt-5 inline-block break-all text-xl sm:text-3xl md:text-4xl font-semibold text-lilac hover:text-white">
+            {CONTACT_EMAIL}
+          </a>
+          <dl className="mt-10 grid sm:grid-cols-3 gap-6">
+            <ContactItem label={tr.contactPhone} value="066 012 0690" href="tel:+66660120690" />
+            <ContactItem label={tr.contactGitHub} value={GITHUB_URL.replace("https://", "")} href={GITHUB_URL} />
+            <ContactItem label={tr.contactLocation} value={tr.contactLocationValue} />
+          </dl>
+        </section>
+        <div className="border-t border-white/15">
+          <div className="mx-auto max-w-6xl px-4 py-6 text-sm text-white/60 flex flex-wrap items-center justify-between gap-2">
+            <p>{tr.footerCopy}</p>
+            <a href="#home" className="hover:text-white">{tr.backToTop}</a>
+          </div>
         </div>
       </footer>
     </div>
   );
 }
 
-function SiteSection({ id, title, children }: { id?: string; title: string; children: ReactNode }) {
+function Section({ id, title, tinted, children }: { id: string; title: string; tinted?: boolean; children: ReactNode }) {
   return (
-    <section id={id} className="mx-auto max-w-6xl px-4 py-12">
-      <h2 className="text-2xl md:text-3xl font-bold">
-        {title}
-        <span className="block h-1 w-12 mt-2 bg-neutral-900 rounded-full" />
-      </h2>
-      {children}
+    <section id={id} className={`scroll-mt-16 ${tinted ? "bg-mist" : ""}`}>
+      <div className="mx-auto max-w-6xl px-4 py-14 md:py-16 grid lg:grid-cols-[13rem_1fr] gap-8 lg:gap-12">
+        <h2 className="text-2xl font-semibold leading-snug lg:sticky lg:top-24 lg:self-start">{title}</h2>
+        <div className="min-w-0">{children}</div>
+      </div>
     </section>
   );
 }
 
-function Fact({ title, items }: { title: string; items: string[] }) {
+function BulletList({ items }: { items: readonly string[] }) {
   return (
-    <div className="rounded-2xl border border-neutral-200 bg-white p-4 shadow-sm hover:shadow-md transition-shadow">
-      <div className="text-xs uppercase tracking-wide text-neutral-500 font-semibold">{title}</div>
-      <ul className="mt-2 space-y-1 text-sm text-neutral-700">
-        {items.map((it, i) => <li key={i}>{it}</li>)}
-      </ul>
-    </div>
+    <ul className="mt-3 max-w-3xl space-y-1.5 list-disc pl-5 text-[0.95rem] leading-relaxed text-ink/80 marker:text-accent">
+      {items.map((item) => <li key={item}>{item}</li>)}
+    </ul>
   );
 }
 
-function Card({ title, children }: { title: string; children: ReactNode }) {
+function TimelineItem({ company, role, time, current, children }: { company: string; role: string; time: string; current?: boolean; children: ReactNode }) {
   return (
-    <div className="rounded-2xl border border-neutral-200 bg-white p-5 shadow-sm hover:shadow-md transition-shadow">
-      <h3 className="font-semibold text-neutral-900">{title}</h3>
-      <div className="mt-3 flex flex-wrap gap-2">{children}</div>
-    </div>
-  );
-}
-
-function Tag({ children }: { children: ReactNode }) {
-  return (
-    <span className="inline-flex items-center rounded-xl border border-neutral-300 bg-white px-3 py-1 text-xs font-medium text-neutral-700 shadow-sm">
+    <li className="relative pl-6 sm:pl-8">
+      <span className={`absolute -left-[8px] top-1.5 h-3.5 w-3.5 rounded-full border-2 border-accent ${current ? "bg-accent" : "bg-white"}`} aria-hidden="true" />
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+        <h3 className="text-xl font-semibold">{role}</h3>
+        <span className="text-sm text-ink/60">{time}</span>
+      </div>
+      <p className="text-ink/70">{company}</p>
       {children}
-    </span>
+    </li>
   );
 }
 
-function ProjectCard({ title, time, bullets, publication, image }: {
+function FeaturedProject({ title, time, bullets, note, image }: {
   title: string;
   time: string;
-  bullets: string[];
-  publication?: { journal: string; badge: string; publishedLabel: string };
-  image?: string;
+  bullets: readonly string[];
+  note?: string;
+  image: string;
 }) {
   return (
-    <div className="rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm hover:shadow-md transition-shadow">
-      <div className="flex items-baseline justify-between gap-2 flex-wrap">
-        <h3 className="text-lg font-semibold">{title}</h3>
-        <span className="text-sm text-neutral-500">{time}</span>
+    <article className="overflow-hidden rounded-xl border border-line bg-white">
+      <img src={image} alt={title} className="aspect-[3/2] w-full object-cover" />
+      <div className="p-6">
+        <h3 className="text-lg font-semibold leading-snug">{title}</h3>
+        <p className="text-sm text-ink/60">{time}</p>
+        {note && <p className="mt-3 text-sm font-medium text-accent">{note}</p>}
+        <BulletList items={bullets} />
       </div>
-      {publication && (
-        <div className="mt-2 flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">
-            📄 {publication.publishedLabel} · {publication.badge}
-          </span>
-          <span className="text-xs text-neutral-500 italic">{publication.journal}</span>
-        </div>
-      )}
-      {image && <img src={image} alt={title} className="mt-4 w-full rounded-xl object-cover border border-neutral-100" />}
-      <ul className="mt-3 space-y-2 list-disc list-inside text-neutral-700">
-        {bullets.map((b, i) => <li key={i}>{b}</li>)}
-      </ul>
+    </article>
+  );
+}
+
+function ProjectRow({ title, time, bullets }: { title: string; time: string; bullets: readonly string[] }) {
+  return (
+    <article className="py-6 grid md:grid-cols-[16rem_1fr] gap-x-8">
+      <div>
+        <h3 className="font-semibold leading-snug">{title}</h3>
+        <p className="text-sm text-ink/60">{time}</p>
+      </div>
+      <BulletList items={bullets} />
+    </article>
+  );
+}
+
+function SkillRow({ label, items }: { label: string; items: readonly string[] }) {
+  return (
+    <div className="py-4 first:pt-0 grid sm:grid-cols-[12rem_1fr] gap-x-6 gap-y-1">
+      <dt className="text-ink/60">{label}</dt>
+      <dd className="font-medium">
+        <ul className="flex flex-wrap gap-x-6 gap-y-1">
+          {items.map((item) => <li key={item}>{item}</li>)}
+        </ul>
+      </dd>
     </div>
   );
 }
 
-function ExperienceCard({ company, role, time, bullets }: { company: string; role: string; time: string; bullets: string[] }) {
+function EduRow({ school, program, years, gpa }: { school: string; program: string; years: string; gpa: string }) {
   return (
-    <div className="rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm hover:shadow-md transition-shadow">
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <div>
-          <h3 className="text-lg font-semibold">{company}</h3>
-          <p className="text-sm font-medium text-neutral-600 mt-0.5">{role}</p>
-        </div>
-        <span className="text-sm text-neutral-500">{time}</span>
-      </div>
-      <ul className="mt-3 space-y-2 list-disc list-inside text-neutral-700">
-        {bullets.map((b, i) => <li key={i}>{b}</li>)}
-      </ul>
-    </div>
-  );
-}
-
-function EduCard({ school, program, years, gpx }: { school: string; program: string; years: string; gpx?: string }) {
-  return (
-    <div className="rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm hover:shadow-md transition-shadow">
-      <div className="flex items-baseline justify-between gap-2 flex-wrap">
+    <div className="py-6 first:pt-0 last:pb-0">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4">
         <h3 className="text-lg font-semibold">{school}</h3>
-        <span className="text-sm text-neutral-500">{years}</span>
+        <span className="text-sm text-ink/60">{years}</span>
       </div>
-      <p className="mt-1 text-sm text-neutral-700">{program}</p>
-      {gpx && <p className="mt-1 text-xs text-neutral-500">GPX: {gpx}</p>}
+      <p className="text-ink/80">{program}</p>
+      <p className="mt-1 text-sm text-ink/60">GPA {gpa}</p>
     </div>
   );
 }
 
-function RefCard({ name, dept, email, phone }: { name: string; dept: string; email: string; phone: string }) {
+function ContactItem({ label, value, href }: { label: string; value: string; href?: string }) {
+  const external = href?.startsWith("http");
   return (
-    <div className="rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm hover:shadow-md transition-shadow">
-      <h3 className="text-base font-semibold">{name}</h3>
-      <p className="mt-1 text-sm text-neutral-700">{dept}</p>
-      <div className="mt-3 text-sm">
-        <a className="block text-neutral-700 hover:underline" href={`mailto:${email}`}>{email}</a>
-        <a className="block text-neutral-700 hover:underline" href={`tel:${phone.replace(/[^+0-9]/g, "")}`}>{phone}</a>
-      </div>
+    <div className="border-t border-white/25 pt-3">
+      <dt className="text-sm text-white/60">{label}</dt>
+      <dd className="mt-1 break-words font-medium">
+        {href ? (
+          <a href={href} target={external ? "_blank" : undefined} rel={external ? "noreferrer" : undefined} className="hover:text-lilac">{value}</a>
+        ) : value}
+      </dd>
     </div>
   );
-}
-
-function ContactCard({ label, value, href }: { label: string; value: string; href?: string }) {
-  const inner = (
-    <div className="rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm h-full">
-      <div className="text-xs uppercase tracking-wide text-neutral-500 font-semibold">{label}</div>
-      <div className="mt-1 text-neutral-800 font-medium break-words">{value}</div>
-    </div>
-  );
-  return href ? (
-    <a href={href} target="_blank" rel="noreferrer" className="block hover:shadow-md hover:-translate-y-0.5 transition-transform">{inner}</a>
-  ) : inner;
 }
 
 function GitHubIcon({ className = "w-5 h-5" }: { className?: string }) {

@@ -4,3 +4,10 @@
 
 
 html, body, #root { height: 100%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+:focus-visible { outline: 2px solid #6b3fd0; outline-offset: 3px; }
+.on-plum :focus-visible { outline-color: #cbbcf6; }
