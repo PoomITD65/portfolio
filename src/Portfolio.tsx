@@ -4,10 +4,15 @@ type Lang = "en" | "th";
 
 const GITHUB_URL = "https://github.com/PoomITD65";
 const CONTACT_EMAIL = "pumipath.muangthong@gmail.com";
+const PUBLICATION_URL = "https://www.sciencedirect.com/science/article/abs/pii/S2352710225028608";
+const AWARD_URL = "https://www.facebook.com/walailak.sciencepark/posts/pfbid0kVKoFc7LXJwmGz6eGPqepzAuUQdcbEKR1zhRLtA33TUuxrUGECHWnVyQP5c42JNdl";
 
 const T = {
   en: {
     nav: { experience: "Experience", projects: "Projects", skills: "Skills", education: "Education", sports: "Sports", contact: "Contact" },
+    award1Name: "First Runner-up, Regional Level (2026)",
+    award1Program: "Frontier Technology – AI-Accelerated Software Development Workshop",
+    award1Alt: "Congratulatory poster: Progressive Network Consult wins First Runner-up, Regional Level, in Frontier Technology AI 2026",
     menu: "Menu",
     contactBtn: "Contact",
     available: "Available for projects",
@@ -29,6 +34,8 @@ const T = {
     dbTools: "Databases & Tools",
     projectsTitle: "Selected Projects & Research",
     published: "Published",
+    readArticle: "Read the article",
+    viewAnnouncement: "View announcement",
     proj1Title: "Ultrafine Particles (PM0.1) Prediction",
     proj1Time: "2024 – 2025",
     proj1Pub: { journal: "Journal of Building Engineering (Scopus Q1, 99th Percentile)", badge: "Scopus Q1" },
@@ -136,6 +143,9 @@ const T = {
   },
   th: {
     nav: { experience: "ประสบการณ์", projects: "ผลงาน", skills: "ทักษะ", education: "การศึกษา", sports: "กีฬา", contact: "ติดต่อ" },
+    award1Name: "รองชนะเลิศอันดับ 1 ระดับภูมิภาค (2569)",
+    award1Program: "Frontier Technology – AI-Accelerated Software Development Workshop",
+    award1Alt: "โปสเตอร์แสดงความยินดี บริษัท Progressive Network Consult ได้รับรางวัลรองชนะเลิศอันดับ 1 ระดับภูมิภาค โครงการ Frontier Technology AI 2569",
     menu: "เมนู",
     contactBtn: "ติดต่อ",
     available: "พร้อมรับงาน",
@@ -157,6 +167,8 @@ const T = {
     dbTools: "ฐานข้อมูลและเครื่องมือ",
     projectsTitle: "โปรเจกต์และงานวิจัยที่คัดสรร",
     published: "ตีพิมพ์แล้ว",
+    readArticle: "อ่านบทความ",
+    viewAnnouncement: "ดูประกาศรางวัล",
     proj1Title: "การพยากรณ์อนุภาคขนาดเล็กมาก (PM0.1)",
     proj1Time: "2567 – 2568",
     proj1Pub: { journal: "Journal of Building Engineering (Scopus Q1, 99th Percentile)", badge: "Scopus Q1" },
@@ -379,6 +391,18 @@ export default function Portfolio() {
                 </div>
               ))}
             </div>
+            <div className="mt-8 flex flex-col sm:flex-row gap-4 sm:items-center">
+              <a href={`${import.meta.env.BASE_URL}award-frontier-ai-2569.jpg`} target="_blank" rel="noreferrer" className="shrink-0 self-start sm:self-auto">
+                <img src={`${import.meta.env.BASE_URL}award-frontier-ai-2569.jpg`} alt={tr.award1Alt} width={1600} height={900} loading="lazy" className="h-auto w-48 rounded-lg border border-line hover:border-accent" />
+              </a>
+              <div>
+                <h4 className="font-semibold"><span aria-hidden="true">🏆 </span>{tr.award1Name}</h4>
+                <p className="mt-1 text-sm text-ink/70">{tr.award1Program}</p>
+                <a href={AWARD_URL} target="_blank" rel="noreferrer" className="mt-2 inline-block text-sm font-semibold text-accent underline underline-offset-4 hover:text-plum">
+                  {tr.viewAnnouncement}
+                </a>
+              </div>
+            </div>
           </TimelineItem>
           <TimelineItem company="Progressive Network Consult Co., Ltd." role={tr.exp2Role} time={tr.exp2Time}>
             <BulletList items={tr.exp2Bullets} />
@@ -396,6 +420,7 @@ export default function Portfolio() {
             title={tr.proj1Title}
             time={tr.proj1Time}
             note={`${tr.published}: ${tr.proj1Pub.journal}`}
+            link={{ href: PUBLICATION_URL, label: tr.readArticle }}
             image={`${import.meta.env.BASE_URL}publication-pm01.jpg`}
             bullets={tr.proj1Bullets}
           />
@@ -515,11 +540,12 @@ function TimelineItem({ company, role, time, current, children }: { company: str
   );
 }
 
-function FeaturedProject({ title, time, bullets, note, image }: {
+function FeaturedProject({ title, time, bullets, note, link, image }: {
   title: string;
   time: string;
   bullets: readonly string[];
   note?: string;
+  link?: { href: string; label: string };
   image: string;
 }) {
   return (
@@ -530,6 +556,11 @@ function FeaturedProject({ title, time, bullets, note, image }: {
         <p className="text-sm text-ink/60">{time}</p>
         {note && <p className="mt-3 text-sm font-medium text-accent">{note}</p>}
         <BulletList items={bullets} />
+        {link && (
+          <a href={link.href} target="_blank" rel="noreferrer" className="mt-5 inline-block rounded-lg border border-accent px-4 py-2 text-sm font-semibold text-accent hover:bg-mist">
+            {link.label}
+          </a>
+        )}
       </div>
     </article>
   );
