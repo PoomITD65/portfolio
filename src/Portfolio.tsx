@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 type Lang = "en" | "th";
 
@@ -15,7 +15,8 @@ const T = {
     award1Alt: "Congratulatory poster: Progressive Network Consult wins First Runner-up, Regional Level, in Frontier Technology AI 2026",
     menu: "Menu",
     contactBtn: "Contact",
-    available: "Available for projects",
+    firstName: "Pumipath",
+    lastName: "Muangthong",
     heroTitle: "Junior Software Developer",
     heroBio: "I build full-stack web applications with Angular and Go, including real-time BLE asset tracking and document management systems. For my senior project, I applied machine learning to forecast indoor PM0.1 levels, and co-authored the resulting research in the Journal of Building Engineering.",
     seeProjects: "See My Work",
@@ -36,6 +37,7 @@ const T = {
     published: "Published",
     readArticle: "Read the article",
     viewAnnouncement: "View announcement",
+    close: "Close",
     proj1Title: "Ultrafine Particles (PM0.1) Prediction",
     proj1Time: "2024 – 2025",
     proj1Pub: { journal: "Journal of Building Engineering (Scopus Q1, 99th Percentile)", badge: "Scopus Q1" },
@@ -83,6 +85,7 @@ const T = {
           "Role-based access control, configurable two-step approvals, CSV bulk imports",
         ],
         tags: ["Angular", "Go (Gin)", "PostgreSQL", "WebSocket", "BLE", "ESP32"],
+        shots: [],
       },
       {
         name: "Document Management System (DMS)",
@@ -92,6 +95,10 @@ const T = {
           "JWT authentication, audit logging, standalone OCR scanning agent",
         ],
         tags: ["Angular", "Go (Fiber)", "MySQL", "JWT", "Python", "Tesseract"],
+        shots: [
+          { file: "dms-home.jpg", thumb: "dms-home-thumb.jpg", alt: "DMS home page" },
+          { file: "dms-login.jpg", thumb: "dms-login.jpg", alt: "DMS sign-in page" },
+        ],
       },
     ],
     exp2Role: "Co-operative Student",
@@ -148,8 +155,9 @@ const T = {
     award1Alt: "โปสเตอร์แสดงความยินดี บริษัท Progressive Network Consult ได้รับรางวัลรองชนะเลิศอันดับ 1 ระดับภูมิภาค โครงการ Frontier Technology AI 2569",
     menu: "เมนู",
     contactBtn: "ติดต่อ",
-    available: "พร้อมรับงาน",
-    heroTitle: "Junior Software Developer",
+    firstName: "ภูมิพัฒน์",
+    lastName: "ม่วงทอง",
+    heroTitle: "นักพัฒนาซอฟต์แวร์ระดับต้น",
     heroBio: "พัฒนาเว็บแอปพลิเคชันแบบ Full-stack ด้วย Angular และ Go ทั้งระบบติดตามทรัพย์สินแบบเรียลไทม์ด้วย BLE และระบบจัดการเอกสาร โครงงานจบการศึกษาประยุกต์ใช้ Machine Learning พยากรณ์ระดับ PM0.1 ภายในอาคาร และได้ร่วมเขียนบทความวิจัยตีพิมพ์ใน Journal of Building Engineering",
     seeProjects: "ดูผลงาน",
     getInTouch: "ติดต่อ",
@@ -169,6 +177,7 @@ const T = {
     published: "ตีพิมพ์แล้ว",
     readArticle: "อ่านบทความ",
     viewAnnouncement: "ดูประกาศรางวัล",
+    close: "ปิด",
     proj1Title: "การพยากรณ์อนุภาคขนาดเล็กมาก (PM0.1)",
     proj1Time: "2567 – 2568",
     proj1Pub: { journal: "Journal of Building Engineering (Scopus Q1, 99th Percentile)", badge: "Scopus Q1" },
@@ -216,6 +225,7 @@ const T = {
           "กำหนดสิทธิ์ตามบทบาท ขั้นตอนอนุมัติ 2 ระดับที่ตั้งค่าได้ และนำเข้าข้อมูลด้วย CSV",
         ],
         tags: ["Angular", "Go (Gin)", "PostgreSQL", "WebSocket", "BLE", "ESP32"],
+        shots: [],
       },
       {
         name: "ระบบจัดการเอกสาร (DMS)",
@@ -225,6 +235,10 @@ const T = {
           "ยืนยันตัวตนด้วย JWT บันทึกการใช้งาน (Audit log) และโปรแกรมสแกน OCR แยกต่างหาก",
         ],
         tags: ["Angular", "Go (Fiber)", "MySQL", "JWT", "Python", "Tesseract"],
+        shots: [
+          { file: "dms-home.jpg", thumb: "dms-home-thumb.jpg", alt: "หน้าแรกของระบบจัดการเอกสาร" },
+          { file: "dms-login.jpg", thumb: "dms-login.jpg", alt: "หน้าเข้าสู่ระบบของระบบจัดการเอกสาร" },
+        ],
       },
     ],
     exp2Role: "นักศึกษาสหกิจศึกษา",
@@ -271,7 +285,7 @@ const T = {
     contactGitHub: "GitHub",
     contactLocation: "ที่อยู่",
     contactLocationValue: "อำเภอเมือง จังหวัดนครศรีธรรมราช",
-    footerCopy: `© ${new Date().getFullYear()} ภูมิพัทม์ น้วงกอง · สงวนลิขสิทธิ์`,
+    footerCopy: `© ${new Date().getFullYear()} ภูมิพัฒน์ ม่วงทอง · สงวนลิขสิทธิ์`,
     backToTop: "กลับสู่ด้านบน ↑",
   },
 } as const;
@@ -280,6 +294,7 @@ export default function Portfolio() {
   const [lang, setLang] = useState<Lang>("en");
   const [sportsOpen, setSportsOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [preview, setPreview] = useState<{ src: string; alt: string } | null>(null);
   const tr = T[lang];
 
   const nav = [
@@ -303,7 +318,7 @@ export default function Portfolio() {
       {/* Header */}
       <header className="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur">
         <div className="mx-auto max-w-6xl px-4 py-3 flex items-center justify-between gap-3">
-          <a href="#home" className="font-bold text-sm sm:text-base">PUMIPATH MUANGTHONG</a>
+          <a href="#home" className="font-bold text-sm sm:text-base uppercase">{tr.firstName} {tr.lastName}</a>
           <nav className="hidden lg:flex items-center gap-7">
             {nav.map((s) => (
               <a key={s.id} href={`#${s.id}`} onClick={() => onNavClick(s.id)} className="text-sm text-ink/70 hover:text-accent">
@@ -354,8 +369,8 @@ export default function Portfolio() {
       <section id="home" className="on-plum bg-plum text-white scroll-mt-16">
         <div className="mx-auto max-w-6xl px-4 py-14 md:py-20 grid md:grid-cols-[1fr_auto] gap-10 md:gap-16 items-center">
           <div className="order-2 md:order-1">
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight">
-              Pumipath <br />Muangthong
+            <h1 className={`font-bold ${lang === "th" ? "text-4xl/[1.4] sm:text-5xl/[1.4] lg:text-6xl/[1.4]" : "text-4xl/[1.1] sm:text-5xl/[1.1] lg:text-6xl/[1.1] tracking-tight"}`}>
+              {tr.firstName} <br />{tr.lastName}
             </h1>
             <p className="mt-4 text-xl md:text-2xl text-lilac">{tr.heroTitle}</p>
             <p className="mt-5 max-w-xl leading-relaxed text-white/85">{tr.heroBio}</p>
@@ -366,14 +381,10 @@ export default function Portfolio() {
                 <GitHubIcon className="w-4 h-4" /> GitHub
               </a>
             </div>
-            <p className="mt-8 flex items-center gap-2 text-sm text-white/75">
-              <span className="h-2 w-2 rounded-full bg-emerald-400" aria-hidden="true" />
-              {tr.available}
-            </p>
           </div>
-          <figure className="order-1 md:order-2 justify-self-start md:justify-self-end">
-            <img src={`${import.meta.env.BASE_URL}poom.png`} alt="Pumipath Muangthong" className="w-36 h-36 md:w-72 md:h-72 rounded-2xl object-cover ring-1 ring-white/25" />
-            <figcaption className="mt-3 text-sm text-white/65">{tr.heroLocation}</figcaption>
+          <figure className="order-1 md:order-2 justify-self-start md:justify-self-end w-36 md:w-72">
+            <img src={`${import.meta.env.BASE_URL}poom.png`} alt={`${tr.firstName} ${tr.lastName}`} className="w-36 h-36 md:w-72 md:h-72 rounded-2xl object-cover ring-1 ring-white/25" />
+            <figcaption className="mt-3 text-center text-sm text-white/65">{tr.heroLocation}</figcaption>
           </figure>
         </div>
       </section>
@@ -387,14 +398,23 @@ export default function Portfolio() {
                 <div key={p.name} className="flex flex-col border-t-2 border-accent pt-4">
                   <h4 className="font-semibold leading-snug">{p.name}</h4>
                   <BulletList items={p.bullets} />
-                  <p className="mt-auto pt-4 text-sm font-medium text-accent">{p.tags.join(", ")}</p>
+                  <p className="pt-4 text-sm font-medium text-accent">{p.tags.join(", ")}</p>
+                  {p.shots.length > 0 && (
+                    <div className="mt-4 grid grid-cols-2 gap-3">
+                      {p.shots.map((shot) => (
+                        <button key={shot.file} type="button" onClick={() => setPreview({ src: `${import.meta.env.BASE_URL}${shot.file}`, alt: shot.alt })} className="cursor-zoom-in">
+                          <img src={`${import.meta.env.BASE_URL}${shot.thumb}`} alt={shot.alt} loading="lazy" className="aspect-[2/1] w-full rounded-lg border border-line object-cover hover:border-accent" />
+                        </button>
+                      ))}
+                    </div>
+                  )}
                 </div>
               ))}
             </div>
             <div className="mt-8 flex flex-col sm:flex-row gap-4 sm:items-center">
-              <a href={`${import.meta.env.BASE_URL}award-frontier-ai-2569.jpg`} target="_blank" rel="noreferrer" className="shrink-0 self-start sm:self-auto">
+              <button type="button" onClick={() => setPreview({ src: `${import.meta.env.BASE_URL}award-frontier-ai-2569.jpg`, alt: tr.award1Alt })} className="shrink-0 self-start sm:self-auto cursor-zoom-in">
                 <img src={`${import.meta.env.BASE_URL}award-frontier-ai-2569.jpg`} alt={tr.award1Alt} width={1600} height={900} loading="lazy" className="h-auto w-48 rounded-lg border border-line hover:border-accent" />
-              </a>
+              </button>
               <div>
                 <h4 className="font-semibold"><span aria-hidden="true">🏆 </span>{tr.award1Name}</h4>
                 <p className="mt-1 text-sm text-ink/70">{tr.award1Program}</p>
@@ -503,7 +523,37 @@ export default function Portfolio() {
           </div>
         </div>
       </footer>
+
+      <Lightbox image={preview} closeLabel={tr.close} onClose={() => setPreview(null)} />
     </div>
+  );
+}
+
+// Native modal dialog: Esc, focus trapping and focus return come from the browser.
+function Lightbox({ image, closeLabel, onClose }: { image: { src: string; alt: string } | null; closeLabel: string; onClose: () => void }) {
+  const ref = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    if (image) ref.current?.showModal();
+  }, [image]);
+
+  return (
+    <dialog
+      ref={ref}
+      onClose={onClose}
+      onClick={(e) => { if (e.target === e.currentTarget) e.currentTarget.close(); }}
+      aria-label={image?.alt}
+      className="on-plum m-auto max-w-[96vw] bg-transparent p-0 backdrop:bg-ink/85"
+    >
+      {image && (
+        <div className="flex flex-col items-end gap-3">
+          <button type="button" onClick={() => ref.current?.close()} className="rounded-lg bg-white px-4 py-2 text-sm font-semibold text-ink hover:bg-lilac">
+            {closeLabel}
+          </button>
+          <img src={image.src} alt={image.alt} className="max-h-[80vh] max-w-full rounded-lg" />
+        </div>
+      )}
+    </dialog>
   );
 }
 
