@@ -21,7 +21,6 @@ const T = {
     heroBio: "I build full-stack web applications with Angular and Go, including real-time BLE asset tracking and document management systems. For my senior project, I applied machine learning to forecast indoor PM0.1 levels, and co-authored the resulting research in the Journal of Building Engineering.",
     seeProjects: "See My Work",
     getInTouch: "Get In Touch",
-    downloadResume: "Download Résumé",
     heroLocation: "Nakhon Si Thammarat, Thailand",
     factLanguages: "Languages",
     factLangItems: ["Thai (Native)", "English (Intermediate)"],
@@ -172,7 +171,6 @@ const T = {
     heroBio: "พัฒนาเว็บแอปพลิเคชันแบบ Full-stack ด้วย Angular และ Go ทั้งระบบติดตามทรัพย์สินแบบเรียลไทม์ด้วย BLE และระบบจัดการเอกสาร โครงงานจบการศึกษาประยุกต์ใช้ Machine Learning พยากรณ์ระดับ PM0.1 ภายในอาคาร และได้ร่วมเขียนบทความวิจัยตีพิมพ์ใน Journal of Building Engineering",
     seeProjects: "ดูผลงาน",
     getInTouch: "ติดต่อ",
-    downloadResume: "ดาวน์โหลดประวัติย่อ",
     heroLocation: "นครศรีธรรมราช, ประเทศไทย",
     factLanguages: "ภาษา",
     factLangItems: ["ไทย (ภาษาแม่)", "อังกฤษ (ระดับกลาง)"],
@@ -398,7 +396,6 @@ export default function Portfolio() {
             <p className="mt-5 max-w-xl leading-relaxed text-white/85">{tr.heroBio}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href="#experience" className="rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-plum hover:bg-lilac">{tr.seeProjects}</a>
-              <a href={`${import.meta.env.BASE_URL}Resume_Pumipath%20Muangthong.pdf`} className={ghostOnPlum}>{tr.downloadResume}</a>
               <a href={GITHUB_URL} target="_blank" rel="noreferrer" className={ghostOnPlum}>
                 <GitHubIcon className="w-4 h-4" /> GitHub
               </a>
