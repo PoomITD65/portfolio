@@ -98,6 +98,10 @@ const T = {
         shots: [
           { file: "dms-home.jpg", thumb: "dms-home-thumb.jpg", alt: "DMS home page" },
           { file: "dms-login.jpg", thumb: "dms-login.jpg", alt: "DMS sign-in page" },
+          { file: "dms-dashboard.jpg", thumb: "dms-dashboard-thumb.jpg", alt: "DMS dashboard with storage and document statistics" },
+          { file: "dms-ai-ocr.jpg", thumb: "dms-ai-ocr-thumb.jpg", alt: "AI-assisted OCR splitting a multi-student PDF into separate documents" },
+          { file: "dms-version-history.jpg", thumb: "dms-version-history-thumb.jpg", alt: "Document version history and new version upload" },
+          { file: "dms-alumni-portal.jpg", thumb: "dms-alumni-portal-thumb.jpg", alt: "Alumni self-service portal for document requests" },
         ],
       },
     ],
@@ -238,6 +242,10 @@ const T = {
         shots: [
           { file: "dms-home.jpg", thumb: "dms-home-thumb.jpg", alt: "หน้าแรกของระบบจัดการเอกสาร" },
           { file: "dms-login.jpg", thumb: "dms-login.jpg", alt: "หน้าเข้าสู่ระบบของระบบจัดการเอกสาร" },
+          { file: "dms-dashboard.jpg", thumb: "dms-dashboard-thumb.jpg", alt: "Dashboard ภาพรวมการจัดเก็บเอกสาร" },
+          { file: "dms-ai-ocr.jpg", thumb: "dms-ai-ocr-thumb.jpg", alt: "แบ่งเอกสารหลายคนในไฟล์ PDF เดียวด้วย AI OCR" },
+          { file: "dms-version-history.jpg", thumb: "dms-version-history-thumb.jpg", alt: "ประวัติเวอร์ชันและการอัปโหลดเวอร์ชันใหม่ของเอกสาร" },
+          { file: "dms-alumni-portal.jpg", thumb: "dms-alumni-portal-thumb.jpg", alt: "พอร์ทัลยื่นคำร้องขอเอกสารสำหรับศิษย์เก่า" },
         ],
       },
     ],
