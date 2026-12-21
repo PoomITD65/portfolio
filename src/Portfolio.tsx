@@ -85,7 +85,14 @@ const T = {
           "Role-based access control, configurable two-step approvals, CSV bulk imports",
         ],
         tags: ["Angular", "Go (Gin)", "PostgreSQL", "WebSocket", "BLE", "ESP32"],
-        shots: [],
+        shots: [
+          { file: "smartasset-login.jpg", thumb: "smartasset-login-thumb.jpg", alt: "SmartAsset sign-in page" },
+          { file: "smartasset-dashboard.jpg", thumb: "smartasset-dashboard-thumb.jpg", alt: "SmartAsset dashboard with asset status and live BLE detections" },
+          { file: "smartasset-asset-detail.jpg", thumb: "smartasset-asset-detail-thumb.jpg", alt: "Asset detail showing location history across gateways" },
+          { file: "smartasset-tracking.jpg", thumb: "smartasset-tracking-thumb.jpg", alt: "SmartAsset tracking history with live asset status and last-seen location" },
+          { file: "smartasset-gateways.jpg", thumb: "smartasset-gateways-thumb.jpg", alt: "ESP32 gateway list with online and offline status" },
+          { file: "smartasset-approval.jpg", thumb: "smartasset-approval-thumb.jpg", alt: "Configuring the two-step approval workflow" },
+        ],
       },
       {
         name: "Document Management System (DMS)",
@@ -229,7 +236,14 @@ const T = {
           "กำหนดสิทธิ์ตามบทบาท ขั้นตอนอนุมัติ 2 ระดับที่ตั้งค่าได้ และนำเข้าข้อมูลด้วย CSV",
         ],
         tags: ["Angular", "Go (Gin)", "PostgreSQL", "WebSocket", "BLE", "ESP32"],
-        shots: [],
+        shots: [
+          { file: "smartasset-login.jpg", thumb: "smartasset-login-thumb.jpg", alt: "หน้าเข้าสู่ระบบของ SmartAsset" },
+          { file: "smartasset-dashboard.jpg", thumb: "smartasset-dashboard-thumb.jpg", alt: "ภาพรวมสถานะพัสดุและการตรวจจับสัญญาณ BLE แบบเรียลไทม์" },
+          { file: "smartasset-asset-detail.jpg", thumb: "smartasset-asset-detail-thumb.jpg", alt: "รายละเอียดพัสดุพร้อมประวัติตำแหน่งตามตัวรับสัญญาณ" },
+          { file: "smartasset-tracking.jpg", thumb: "smartasset-tracking-thumb.jpg", alt: "ประวัติการตรวจพบพัสดุ พร้อมสถานะและตำแหน่งล่าสุด" },
+          { file: "smartasset-gateways.jpg", thumb: "smartasset-gateways-thumb.jpg", alt: "รายการ Gateway ESP32 พร้อมสถานะออนไลน์/ออฟไลน์" },
+          { file: "smartasset-approval.jpg", thumb: "smartasset-approval-thumb.jpg", alt: "ตั้งค่าการอนุมัติแบบ 2 ขั้น" },
+        ],
       },
       {
         name: "ระบบจัดการเอกสาร (DMS)",
