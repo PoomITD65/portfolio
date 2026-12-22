@@ -497,7 +497,6 @@ export default function Portfolio() {
 
       {/* Sports */}
       <Section id="sports" title={tr.sportsTitle}>
-        <p className="mb-5 text-lg font-semibold">{tr.sportName}</p>
         <button
           type="button"
           onClick={() => setSportsOpen(!sportsOpen)}
@@ -508,7 +507,8 @@ export default function Portfolio() {
           {sportsOpen ? tr.hideSports : tr.showSports}
         </button>
         <div id="sports-details" hidden={!sportsOpen}>
-          <div className="mt-8 grid md:grid-cols-2 gap-8">
+          <p className="mt-8 text-lg font-semibold">{tr.sportName}</p>
+          <div className="mt-5 grid md:grid-cols-2 gap-8">
             <div>
               <h3 className="font-semibold">{tr.highlights}</h3>
               <BulletList items={tr.highlightItems} />
