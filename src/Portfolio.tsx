@@ -133,6 +133,7 @@ const T = {
     edu2Program: "Cert. Voc. Ed., Information Technology",
     edu2Years: "2020 – 2022",
     sportsTitle: "Sports",
+    sportName: "Go ⚫⚪ — competitive player",
     highlights: "Highlights",
     highlightItems: ["Thailand National Games #49 — Trang Games", "Chanthaburi Games (National Games #49)", "Thailand National Youth Games #38 — Nakhon Sawan"],
     medals: "Medals",
@@ -283,6 +284,7 @@ const T = {
     edu2Program: "ปวช. เทคโนโลยีสารสนเทศ",
     edu2Years: "2563 – 2565",
     sportsTitle: "กีฬา",
+    sportName: "หมากล้อม (Go) ⚫⚪ — นักกีฬา",
     highlights: "รายการแข่งขันเด่น",
     highlightItems: ["กีฬาแห่งชาติ ครั้งที่ 49 — ตรังเกมส์", "กีฬาแห่งชาติ ครั้งที่ 49 — จันทบุรีเกมส์", "กีฬาเยาวชนแห่งชาติ ครั้งที่ 38 — นครสวรรค์"],
     medals: "เหรียญรางวัล",
@@ -495,6 +497,7 @@ export default function Portfolio() {
 
       {/* Sports */}
       <Section id="sports" title={tr.sportsTitle}>
+        <p className="mb-5 text-lg font-semibold">{tr.sportName}</p>
         <button
           type="button"
           onClick={() => setSportsOpen(!sportsOpen)}
